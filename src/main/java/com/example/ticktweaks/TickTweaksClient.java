@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.WorldSavePath;
 
 import org.lwjgl.glfw.GLFW;
@@ -95,10 +96,11 @@ public class TickTweaksClient implements ClientModInitializer {
                 saveWorldSettings();
 
                 client.player.sendMessage(
-                    Text.literal(
-                        "Neighbor Updates: " +
-                        (blockUpdatesEnabled ? "ON" : "OFF")
-                    ),
+                    blockUpdatesEnabled
+                        ? Text.literal("Neighbor Updates ")
+                            .append(Text.literal("ON").formatted(Formatting.GREEN))
+                        : Text.literal("Neighbor Updates ")
+                            .append(Text.literal("OFF").formatted(Formatting.RED)),
                     true
                 );
             }
