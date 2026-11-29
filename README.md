@@ -7,10 +7,15 @@ for WorldEdit and Tweakeroo.
 ## Features
 
 - **Tick-rate shortcuts:** Hold **Ctrl** and scroll the mouse wheel while in
-  the game to change the tick rate. Scrolling up increases it by 1; scrolling
-  down decreases it by 1. The rate is bounded between **0.1** and **500 TPS**.
-  TickTweaks sends the resulting `tick rate <value>` command, so the current
-  server or single-player environment must support that command.
+  the game to change the tick rate. Scrolling up steps through **0.1, 1, 2, 5,
+  10, 20, 40, 80, 160**, then doubles each step up to **500 TPS**; scrolling
+  down reverses the sequence. The displayed **20.0** is green, while the rest
+  of the tick-rate message is white. TickTweaks sends the resulting
+  `tick rate <value>` command, so the current server or single-player
+  environment must support that command.
+- **Tick-freeze toggle:** Press **P** to toggle the server's tick freeze using
+  `/tick freeze`. The current server or single-player environment must support
+  that command.
 - **Neighbor-update toggle:** Press **G** to turn neighbor updates off or on.
   This cancels neighbor-update calls in the server world logic (including
   observer detection ticks), rather than merely changing a client-side display.

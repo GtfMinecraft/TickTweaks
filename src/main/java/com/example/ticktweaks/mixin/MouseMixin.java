@@ -49,23 +49,27 @@ public class MouseMixin {
         }
 
         if (vertical > 0) {
-
             if (tickRate < 1.0) {
                 tickRate = 1.0;
+            } else if (tickRate < 2.0) {
+                tickRate = 2.0;
+            } else if (tickRate < 5.0) {
+                tickRate = 5.0;
             } else {
-                tickRate = Math.min(
-                    500.0,
-                    Math.floor(tickRate) + 1.0
-                );
+                tickRate = Math.min(500.0, tickRate * 2.0);
             }
-
+        } else if (tickRate <= 1.0) {
+            tickRate = 0.1;
+        } else if (tickRate <= 2.0) {
+            tickRate = 1.0;
+        } else if (tickRate <= 5.0) {
+            tickRate = 2.0;
+        } else if (tickRate <= 10.0) {
+            tickRate = 5.0;
+        } else if (tickRate > 320.0) {
+            tickRate = 320.0;
         } else {
-
-            if (tickRate <= 1.0) {
-                tickRate = 0.1;
-            } else {
-                tickRate = Math.floor(tickRate) - 1.0;
-            }
+            tickRate /= 2.0;
         }
 
         String rate = String.format(
@@ -78,13 +82,16 @@ public class MouseMixin {
             "tick rate " + rate
         );
 
-        Formatting color = Math.abs(tickRate - 20.0) < 0.0001
-            ? Formatting.GREEN
-            : Formatting.WHITE;
-
         client.player.sendMessage(
-            Text.literal("Tick Rate: " + rate + " TPS")
-                .formatted(color),
+            Text.literal("Tick Rate: ").formatted(Formatting.WHITE)
+                .append(
+                    Text.literal(rate).formatted(
+                        tickRate == 20.0
+                            ? Formatting.GREEN
+                            : Formatting.WHITE
+                    )
+                )
+                .append(Text.literal(" TPS").formatted(Formatting.WHITE)),
             true
         );
 

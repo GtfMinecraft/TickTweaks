@@ -27,6 +27,7 @@ public class TickTweaksClient implements ClientModInitializer {
     public static boolean blockUpdatesEnabled = true;
 
     private static KeyBinding toggleBlockUpdates;
+    private static KeyBinding toggleFreeze;
 
     private static boolean pendingJoinCommand = false;
 
@@ -40,6 +41,15 @@ public class TickTweaksClient implements ClientModInitializer {
                 "key.ticktweaks.toggle_updates",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_G,
+                "category.ticktweaks"
+            )
+        );
+
+        toggleFreeze = KeyBindingHelper.registerKeyBinding(
+            new KeyBinding(
+                "key.ticktweaks.toggle_freeze",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_P,
                 "category.ticktweaks"
             )
         );
@@ -103,6 +113,10 @@ public class TickTweaksClient implements ClientModInitializer {
                             .append(Text.literal("OFF").formatted(Formatting.RED)),
                     true
                 );
+            }
+
+            while (toggleFreeze.wasPressed()) {
+                client.player.networkHandler.sendChatCommand("tick freeze");
             }
         });
     }
