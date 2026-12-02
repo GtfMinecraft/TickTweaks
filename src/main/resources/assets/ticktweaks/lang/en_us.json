@@ -1,5 +1,6 @@
 {
   "key.ticktweaks.toggle_updates": "Toggle Neighbor Updates",
   "key.ticktweaks.toggle_freeze": "Toggle Tick Freeze",
+  "key.ticktweaks.tick_step": "Tick Step (Hold 0)",
   "category.ticktweaks": "TickTweaks"
 }

@@ -20,16 +20,21 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.util.Locale;
 import java.util.Properties;
 
 public class TickTweaksClient implements ClientModInitializer {
 
     public static boolean blockUpdatesEnabled = true;
 
+    private static double tickRate = 20.0;
+
     private static KeyBinding toggleBlockUpdates;
     private static KeyBinding toggleFreeze;
+    private static KeyBinding tickStep;
 
     private static boolean pendingJoinCommand = false;
+    private static boolean pendingTickRateSync = false;
 
     private static Path settingsFile;
 
@@ -54,11 +59,21 @@ public class TickTweaksClient implements ClientModInitializer {
             )
         );
 
+        tickStep = KeyBindingHelper.registerKeyBinding(
+            new KeyBinding(
+                "key.ticktweaks.tick_step",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_0,
+                "category.ticktweaks"
+            )
+        );
+
         ClientPlayConnectionEvents.JOIN.register(
             (handler, sender, client) -> {
 
                 // Every time a world is joined.
                 pendingJoinCommand = true;
+                pendingTickRateSync = true;
 
                 TweakerooCompat.toggleGammaTwice();
 
@@ -70,6 +85,7 @@ public class TickTweaksClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register(
             (handler, client) -> {
                 pendingJoinCommand = false;
+                pendingTickRateSync = false;
                 settingsFile = null;
             }
         );
@@ -78,6 +94,17 @@ public class TickTweaksClient implements ClientModInitializer {
 
             if (client.player == null) {
                 return;
+            }
+
+            if (pendingTickRateSync) {
+                pendingTickRateSync = false;
+                client.player.networkHandler.sendChatCommand(
+                    "tick rate " + getTickRateCommandValue()
+                );
+            }
+
+            if (client.currentScreen == null && tickStep.isPressed()) {
+                client.player.networkHandler.sendChatCommand("tick step");
             }
 
             // Run WorldEdit command on every world join.
@@ -119,6 +146,18 @@ public class TickTweaksClient implements ClientModInitializer {
                 client.player.networkHandler.sendChatCommand("tick freeze");
             }
         });
+    }
+
+    public static double getTickRate() {
+        return tickRate;
+    }
+
+    public static void setTickRate(double tickRate) {
+        TickTweaksClient.tickRate = tickRate;
+    }
+
+    private static String getTickRateCommandValue() {
+        return String.format(Locale.US, "%.1f", tickRate);
     }
 
     private static void loadWorldSettings(MinecraftClient client) {

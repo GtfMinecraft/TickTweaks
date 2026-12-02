@@ -1,5 +1,7 @@
 package com.example.ticktweaks.mixin;
 
+import com.example.ticktweaks.TickTweaksClient;
+
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -7,7 +9,6 @@ import net.minecraft.util.Formatting;
 import org.lwjgl.glfw.GLFW;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -16,9 +17,6 @@ import java.util.Locale;
 
 @Mixin(net.minecraft.client.Mouse.class)
 public class MouseMixin {
-
-    @Unique
-    private static double tickRate = 20.0;
 
     @Inject(
         method = "onMouseScroll",
@@ -48,6 +46,8 @@ public class MouseMixin {
             return;
         }
 
+        double tickRate = TickTweaksClient.getTickRate();
+
         if (vertical > 0) {
             if (tickRate < 1.0) {
                 tickRate = 1.0;
@@ -71,6 +71,8 @@ public class MouseMixin {
         } else {
             tickRate /= 2.0;
         }
+
+        TickTweaksClient.setTickRate(tickRate);
 
         String rate = String.format(
             Locale.US,
