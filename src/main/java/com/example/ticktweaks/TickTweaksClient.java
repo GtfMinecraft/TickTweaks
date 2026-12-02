@@ -28,10 +28,12 @@ public class TickTweaksClient implements ClientModInitializer {
     public static boolean blockUpdatesEnabled = true;
 
     private static double tickRate = 20.0;
+    private static final int TICK_STEP_HOLD_TOLERANCE_TICKS = 6;
 
     private static KeyBinding toggleBlockUpdates;
     private static KeyBinding toggleFreeze;
     private static KeyBinding tickStep;
+    private static int tickStepHoldTicks = 0;
 
     private static boolean pendingJoinCommand = false;
     private static boolean pendingTickRateSync = false;
@@ -104,7 +106,14 @@ public class TickTweaksClient implements ClientModInitializer {
             }
 
             if (client.currentScreen == null && tickStep.isPressed()) {
-                client.player.networkHandler.sendChatCommand("tick step");
+                tickStepHoldTicks++;
+
+                if (tickStepHoldTicks == 1
+                    || tickStepHoldTicks > TICK_STEP_HOLD_TOLERANCE_TICKS) {
+                    client.player.networkHandler.sendChatCommand("tick step");
+                }
+            } else {
+                tickStepHoldTicks = 0;
             }
 
             // Run WorldEdit command on every world join.

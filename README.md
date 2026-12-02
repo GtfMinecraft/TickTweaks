@@ -17,9 +17,9 @@ for WorldEdit and Tweakeroo.
 - **Tick-freeze toggle:** Press **P** to toggle the server's tick freeze using
   `/tick freeze`. The current server or single-player environment must support
   that command.
-- **Tick step:** Hold the **0** key to repeatedly send `/tick step` while
-  in-game. The current server or single-player environment must support that
-  command.
+- **Tick step:** Pressing **0** sends `/tick step` once immediately. Holding it
+  for about 300 ms starts repeating the command while in-game. The current
+  server or single-player environment must support that command.
 - **Neighbor-update toggle:** Press **G** to turn neighbor updates off or on.
   This cancels neighbor-update calls in the server world logic (including
   observer detection ticks), rather than merely changing a client-side display.
